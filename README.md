@@ -19,9 +19,7 @@ anonymous / ftp login check · read-only access card · banner &amp; listing · 
 
 ---
 
-> ⚠️ **AUTHORISED FTP AUDIT ONLY.** Check only servers you own or have written
-> permission to assess. OAnonFtp never uploads, deletes, or tries any password
-> outside the known anonymous set.
+> ⚠️ **AUTHORISED USE ONLY** — Check only servers you own or have written permission to assess. OAnonFtp never uploads, deletes, or tries any password outside the known anonymous set. Unauthorised use is illegal.
 
 ## 📌 Overview
 
@@ -52,6 +50,12 @@ brute-force the target.
 - **JSON report** saved per audit
 - **Tkinter GUI** and a non-interactive `--check` **CLI**
 - Port selection, connection timeout, listing cap
+
+## ⚙️ Requirements
+
+- **Linux**
+- Prebuilt binary: nothing else needed
+- From source: Python 3.8+, standard library only
 
 ## 📥 Install
 
