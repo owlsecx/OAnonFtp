@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# OAnonFtp access cards / reports
+/OAnonFtp/
+
+# compiled binary
+OAnonFtp
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store

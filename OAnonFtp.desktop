@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=OAnonFtp
+GenericName=Authorised Anonymous FTP Audit
+Comment=Authorised anonymous FTP audit and read-only access card — GUI + --check CLI
+Exec=OAnonFtp
+Icon=/usr/share/icons/Owl.png
+Terminal=false
+Categories=OAttack;
+Keywords=OAnonFtp;owlsec;ftp;audit;anonymous;
+StartupNotify=true

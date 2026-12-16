@@ -1,90 +1,86 @@
-# 🦉 OAnonFtp
+<h1 align="center">🦉 OAnonFtp</h1>
+
+<p align="center"><b>Authorised Anonymous FTP Audit</b><br/>
+anonymous / ftp login check · read-only access card · banner &amp; listing · JSON report</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Linux-0a0c10?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Category-OAttack%20/%20Offensive-blue?style=flat-square"/>
-  <img src="https://img.shields.io/badge/License-Source_by_2027-red?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Part%20of-OwlSec%20Toolkit-7b5ea7?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Version-1.0.0-cyan?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Category-OAttack-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/License-GPL--3.0-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Python-3.8%2B-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000"/>
 </p>
 
-> **OAnonFtp** — Authorised anonymous FTP audit and read-only access card
+<p align="center">
+  <a href="https://github.com/owlsecx/OAnonFtp/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
+  <a href="https://owlsec.org"><b>owlsec.org</b></a>
+</p>
 
 ---
 
-> ⚠️ **AUTHORISED USE ONLY** — Use only on systems you own or have explicit written permission to test. Unauthorised use is illegal.
-
----
+> ⚠️ **AUTHORISED FTP AUDIT ONLY.** Check only servers you own or have written
+> permission to assess. OAnonFtp never uploads, deletes, or tries any password
+> outside the known anonymous set.
 
 ## 📌 Overview
 
-OAnonFtp performs an authorised, read-only audit of a single FTP server for anonymous access. It tries only a known set of anonymous accounts and passwords and never uploads, deletes or guesses credentials outside that anonymous set. On success it records a read-only access card capturing the server banner, system type and advertised features for your report.
+> 🔓 Fully open source (GNU GPL-3.0) · pure Python standard library (Tkinter GUI) · no runtime dependencies.
 
----
+OAnonFtp checks one FTP server for the anonymous accounts it already knows —
+`anonymous` / `ftp` with a small, fixed set of conventional passwords — logs in
+read-only, and records an **access card**: the server banner, which anonymous
+credential worked, and a limited directory listing. It saves the card as a JSON
+report. It is strictly read-only: it never writes, deletes, or attempts any
+credential beyond that anonymous set. A Tkinter GUI drives interactive use, and
+a `--check HOST` CLI mode produces a card non-interactively.
+
+## 💭 Why I built this
+
+Anonymous FTP is a classic exposure, but "test it" usually means fumbling an FTP
+client and remembering which anonymous passwords servers accept. I wanted a tiny,
+safe, purpose-built auditor that tries only the legitimate anonymous set, proves
+whether it's open, captures a read-only access card as evidence, and does so from
+a simple GUI or a one-line CLI — with hard guarantees that it won't write to or
+brute-force the target.
 
 ## ✨ Features
 
-- Checks one host for anonymous FTP access using a fixed anonymous credential set
-- Strictly read-only: never uploads, deletes or brute-forces passwords
-- Records an access card with banner, system type and feature list
-- Configurable FTP port with range validation
-- Results stored under an XDG data directory with restricted permissions
-- Simple GUI plus non-interactive --check mode for scripting
+- **Anonymous-only** login check (`anonymous` / `ftp`, fixed password set)
+- **Read-only** — never uploads, deletes, or tries other passwords
+- **Access card** — banner, successful credential, limited directory listing
+- **JSON report** saved per audit
+- **Tkinter GUI** and a non-interactive `--check` **CLI**
+- Port selection, connection timeout, listing cap
 
----
+## 📥 Install
 
-## ⚙️ Requirements
-
-- **Linux**
-- **No Python installation needed** — runs as a standalone executable
-
----
+```bash
+git clone https://github.com/owlsecx/OAnonFtp.git
+cd OAnonFtp
+pip install .          # installs the `OAnonFtp` command
+# or: python3 -m oanonftp
+```
 
 ## 🚀 Usage
 
 ```bash
-./OAnonFtp --check 192.168.1.10
-./OAnonFtp --check ftp.example.com --port 2121
-./OAnonFtp --help
+OAnonFtp                               # launch the GUI
+OAnonFtp --check ftp.example.com       # audit one host (CLI), save a card
+OAnonFtp --check 10.0.0.5 --port 2121  # non-standard port
+OAnonFtp --version
 ```
 
----
+## 🗂️ Project layout
+
+A Python package (`oanonftp/`): `identity_constants`, `config`, `ftp_core`
+(connect, access card, report, CLI check), `gui` (the Tkinter app) and
+`entry_point`.
 
 ## 📦 Part of OwlSec Toolkit
 
-This tool is part of the **OwlSec** suite — a collection of 275+ security and privacy tools.
-
-🔗 [owlsec.org](https://owlsec.org)
-
----
+275+ original security and privacy tools — [owlsec.org](https://owlsec.org).
 
 ## ©️ License
 
-© 2026 Owlsec LLC. All rights reserved — source will be published by 1 January 2027.
-
-*Tools are distributed as pre-built executables until their source is published, by 1 January 2027 at the latest.*
-
----
-
-## 🔍 Verification & Transparency
-
-This tool is a pre-built executable until its source is published. These files let you see exactly what is inside it,
-without the source:
-
-- [`SBOM.cdx.json`](SBOM.cdx.json) — CycloneDX inventory: SHA-256 of this
-  binary, bundled CPython version, and every bundled library with its exact
-  version and license. Feed it to Grype, Trivy or Dependency-Track to audit
-  our dependencies for CVEs yourself.
-- [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) — the full license text
-  of every third-party component, extracted from this binary.
-
-**No telemetry, no analytics, no licence check-in.** This tool does not phone
-home. Verify that claim yourself:
-
-```bash
-sudo strace -f -e trace=network ./OAnonFtp --help   # watch every network call
-firejail --net=none ./OAnonFtp --help               # deny the network entirely
-```
-
-Release signing, GPL compliance and vulnerability reporting:
-[**TRUST.md**](https://github.com/owlsecx/owl-os/blob/main/TRUST.md)
+© 2026 Khaled.s.Haddad / Owlsec LLC — [GNU GPL-3.0](LICENSE).
