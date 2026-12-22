@@ -8,7 +8,7 @@ version = "1.0"
 description = "Authorised anonymous FTP audit — checks one FTP server for the anonymous accounts it already knows (anonymous/ftp with a small known credential set) and records a read-only access card (banner, login result, limited listing) as a JSON report; never uploads, deletes, or tries any password outside that set. Tkinter GUI plus a --check CLI"
 readme = "README.md"
 requires-python = ">=3.8"
-license = { text = "GPL-3.0" }
+license = { text = "GPL-3.0-only" }
 authors = [{ name = "khaled.s.haddad" }]
 keywords = ["ftp", "anonymous", "audit", "owlsec"]
 classifiers = [
