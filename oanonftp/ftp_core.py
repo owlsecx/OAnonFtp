@@ -117,7 +117,7 @@ def save_report(card: dict) -> str:
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     host = str(card.get("host", "host")).replace("/", "_")
     path = folder / f"oanonftp_{host}_{stamp}.json"
-    path.write_text(json.dumps(card, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    path.write_text(json.dumps({**card, "password": "[REDACTED]"}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     try:
         os.chmod(path, 0o600)
     except OSError:
